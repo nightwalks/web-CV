@@ -19,9 +19,3 @@ A high-performance, single-page portfolio website designed for a **Computer Scie
 - **Advanced Animations:** Smooth scroll reveals and floating UI elements.
 - **Technical Arsenal:** Showcasing proficiency in **Java, TypeScript, Nest.js, PostgreSQL, and DevOps (Docker/K8s)**.
 - **SEO Optimized:** Meta tags configured for search engine visibility.
-
-## 🚀 Quick Start
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/portfolio.git
