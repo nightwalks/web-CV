@@ -3,7 +3,7 @@
 A high-performance, single-page portfolio website designed for a **Computer Science Student & Domain Systems Specialist**. Built with a focus on speed, clean UI (Glassmorphism), and interactive animations.
 
 ## 🌐 Live Demo
-**[Link your website here, e.g., https://danylo-skyba.pages.dev]**
+**danylo-skyba.com**
 
 ## 🛠️ Technical Stack
 
