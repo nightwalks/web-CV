@@ -11,7 +11,7 @@ A high-performance, single-page portfolio website designed for a **Computer Scie
 - **Interactions:** [Typed.js](https://github.com/mattboldt/typed.js/) (Dynamic typing), [AOS.js](https://michalsnik.github.io/aos/) (Animate on scroll)
 - **Icons:** FontAwesome 6 & [Devicons](https://devicon.dev/) (Tech-specific logos)
 - **Design:** Glassmorphism & Cyber-Dark aesthetic
-- **Deployment:** Cloudflare Pages / Vercel
+- **Deployment:** Cloudflare Pages
 
 ## ✨ Key Features
 
