@@ -1,21 +1,25 @@
-# 🚀 Modern Portfolio | Danylo Skyba
+# Danylo Skyba | Portfolio
 
-A high-performance, single-page portfolio website designed for a **Computer Science Student & Domain Systems Specialist**. Built with a focus on speed, clean UI (Glassmorphism), and interactive animations.
+[Visit danylo-skyba.com](https://danylo-skyba.com/)
 
-## 🌐 Live Demo
-**[danylo-skyba.com](https://danylo-skyba.com/)**
+My single-page portfolio covers my work as a Domain Systems Specialist at JarvisHeart and my computing studies at Griffith College Dublin. The experience section explains how I traced redirects, checked for blank pages and built internal web tools.
 
-## 🛠️ Technical Stack
+## Features
 
-- **Frontend:** HTML5, Tailwind CSS (JIT mode)
-- **Interactions:** [Typed.js](https://github.com/mattboldt/typed.js/) (Dynamic typing), [AOS.js](https://michalsnik.github.io/aos/) (Animate on scroll)
-- **Icons:** FontAwesome 6 & [Devicons](https://devicon.dev/) (Tech-specific logos)
-- **Design:** Glassmorphism & Cyber-Dark aesthetic
-- **Deployment:** Cloudflare Pages
+- Responsive navigation for desktop, tablet and mobile
+- Light and dark themes with the visitor’s preference saved in local storage
+- A circular theme transition in supported browsers, with support for reduced motion
+- A particle wave drawn with the Canvas API that resizes with the page
+- Expandable work examples using native HTML disclosure elements
 
-## ✨ Key Features
+## Implementation
 
-- **Responsive Design:** Fully optimized for mobile, tablet, and desktop.
-- **Advanced Animations:** Smooth scroll reveals and floating UI elements.
-- **Technical Arsenal:** Showcasing proficiency in **Java, TypeScript, Nest.js, PostgreSQL, and DevOps (Docker/K8s)**.
-- **SEO Optimized:** Meta tags configured for search engine visibility.
+[index.html](index.html) contains all the markup, styles and scripts. The site uses HTML, CSS, vanilla JavaScript and inline SVG icons. No external libraries or build tools are required.
+
+## Run locally
+
+Download or clone the repository and open `index.html` in a browser.
+
+## Deployment
+
+The site uses Cloudflare Pages. Keep `index.html` at the root of the published directory.
