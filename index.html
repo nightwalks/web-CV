@@ -1,221 +1,792 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danylo Skyba | Portfolio</title>
-    
-    <!-- Libraries -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Devicons for better tech logos -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Danylo Skyba | Domain Systems Specialist</title>
+    <meta
+      name="description"
+      content="Danylo Skyba’s portfolio. Explore my work in DNS, reverse proxies, application monitoring and full-stack development."
+    />
 
+    <!-- Apply the saved theme before the first paint. -->
+    <script>
+      try {
+        if (localStorage.getItem("ds-theme") === "light")
+          document.documentElement.classList.add("light");
+      } catch {}
+    </script>
     <style>
-        :root {
-            --primary: #3b82f6;
-            --secondary: #06b6d4;
-            --dark: #070a13;
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 78px;
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #060910;
+        color: #f6f8ff;
+        font:
+          1rem/1.6 Arial,
+          Helvetica,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover,
+      nav a.active {
+        color: #79adff;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #80adff;
+        outline-offset: 5px;
+      }
+      .wrap {
+        width: min(84%, 1200px);
+        margin: auto;
+      }
+
+      /* Header and navigation */
+      header {
+        position: sticky;
+        top: 0;
+        background: #060910ed;
+        backdrop-filter: blur(14px);
+        z-index: 3;
+        border-bottom: 1px solid #ffffff14;
+      }
+      header .wrap,
+      nav,
+      .buttons,
+      footer .wrap,
+      .social {
+        display: flex;
+        align-items: center;
+      }
+      header .wrap,
+      footer .wrap {
+        justify-content: space-between;
+        height: 78px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 1.8rem;
+        letter-spacing: -0.075em;
+      }
+      .logo span,
+      h2 span {
+        color: #4584ff;
+      }
+      nav {
+        gap: clamp(24px, 3.1vw, 54px);
+        font-size: 0.95rem;
+        color: #c5ccda;
+      }
+      nav a:last-child {
+        padding: 8px 20px;
+        border: 1px solid #465065;
+        border-radius: 9px;
+        color: white;
+      }
+      nav a:last-child:hover {
+        background: #1d2a40;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        border: 0;
+      }
+      #menu {
+        display: none;
+      }
+
+      /* Introduction and particle wave */
+      .hero {
+        isolation: isolate;
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: clamp(560px, 73svh, 820px);
+        background: radial-gradient(ellipse at 89% 56%, #07183a, transparent 55%);
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        z-index: -1;
+      }
+      .intro {
+        padding: 85px 0;
+      }
+      .label {
+        color: #80afff;
+        letter-spacing: 0.13em;
+        font:
+          500 0.875rem/1.5 "Courier New",
+          monospace;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .label:before {
+        content: "";
+        width: 32px;
+        height: 2px;
+        background: #528fff;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(4rem, 7.35vw, 7.2rem);
+        letter-spacing: -0.06em;
+        line-height: 1.07;
+        margin: 21px 0 23px;
+      }
+      .intro p {
+        font-size: clamp(1.125rem, 1.48vw, 1.35rem);
+        max-width: 25em;
+        line-height: 1.55;
+        color: #bcc6d8;
+        letter-spacing: -0.015em;
+      }
+      .buttons {
+        margin-top: 36px;
+        gap: 14px;
+      }
+      .btn {
+        border: 1px solid #374054;
+        background: #0c111b;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 23px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        background: #18243b;
+        color: white;
+      }
+      .primary {
+        background: #2864e8;
+        border-color: #427fff;
+        box-shadow: 0 6px 32px #1551db29;
+      }
+      .primary:hover {
+        background: #3675ff;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+
+      /* Experience, skills and contact */
+      section,
+      footer {
+        border-top: 1px solid #ffffff1c;
+      }
+      section {
+        padding: 74px 0 86px;
+      }
+      h2 {
+        font-size: clamp(2.35rem, 4vw, 3.85rem);
+        letter-spacing: -0.06em;
+        line-height: 1.12;
+        margin-bottom: 44px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 29% 1fr;
+        padding: 34px 0;
+        border-top: 1px solid #222b3b;
+        gap: 12px;
+      }
+      time,
+      .date {
+        font: 0.95rem/1.8 monospace;
+        color: #99bfff;
+      }
+      h3 {
+        font-size: clamp(1.35rem, 2vw, 1.85rem);
+        letter-spacing: -0.035em;
+        line-height: 1.28;
+      }
+      p {
+        color: #b5bfd1;
+        max-width: 65ch;
+        font-size: 1.1rem;
+        margin-top: 14px;
+      }
+      .company {
+        color: #81adff;
+        display: block;
+        margin-top: 4px;
+      }
+      details {
+        border-bottom: 1px solid #253044;
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 0;
+        font-size: 1.06rem;
+        font-weight: 600;
+        gap: 12px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        font: 1.5rem monospace;
+        color: #7dafff;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        margin: 0 0 22px;
+        font-size: 1rem;
+      }
+      #skills {
+        background: #090e18;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+      }
+      .grid h3 {
+        font-size: 1.3rem;
+      }
+      .grid div {
+        border-top: 1px solid #344056;
+        padding-top: 22px;
+      }
+      #contact {
+        background: radial-gradient(ellipse at bottom right, #0c2451, transparent 60%);
+      }
+      #contact h2 {
+        margin-bottom: 22px;
+      }
+      .email {
+        font-size: clamp(1.4rem, 3vw, 2.6rem);
+        letter-spacing: -0.04em;
+        color: #85b4ff;
+      }
+      .social {
+        gap: 26px;
+        margin-top: 22px;
+      }
+      footer {
+        color: #b6c1d3;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive layouts */
+      @media (max-width: 850px) {
+        .wrap {
+          width: 88%;
         }
-        body {
-            background-color: var(--dark);
-            color: white;
-            overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
+        .grid {
+          grid-template-columns: 1fr;
         }
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .intro p {
+          max-width: 22em;
         }
-        .skill-card {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        .row {
+          grid-template-columns: 1fr;
         }
-        .skill-card:hover {
-            background: rgba(59, 130, 246, 0.1);
-            transform: translateY(-10px) scale(1.05);
-            border-color: rgba(59, 130, 246, 0.4);
+      }
+      @media (max-width: 700px) {
+        header .wrap {
+          height: 64px;
         }
-        .gradient-text {
-            background: linear-gradient(90deg, #3b82f6, #06b6d4, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        #menu {
+          display: block;
+          padding: 8px;
         }
-        /* Glowing background blobs */
-        .blob {
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: rgba(59, 130, 246, 0.15);
-            filter: blur(80px);
-            border-radius: 50%;
-            z-index: -1;
+        #menu svg {
+          width: 26px;
+          height: 26px;
+          display: block;
         }
+        nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: #090f1c;
+          padding: 24px 6%;
+          border-bottom: 1px solid #273751;
+        }
+        nav.open {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 18px;
+        }
+        nav a:last-child {
+          padding: 0;
+          border: 0;
+        }
+        .hero {
+          align-items: start;
+          min-height: 0;
+        }
+        .intro {
+          padding: 72px 0 285px;
+        }
+        canvas {
+          height: 315px;
+          top: auto;
+          bottom: -20px;
+        }
+        .label {
+          font-size: 0.79rem;
+          letter-spacing: 0.08em;
+        }
+        h1 {
+          font-size: 13.1vw;
+          margin: 18px 0;
+        }
+        .intro p {
+          font-size: 1.07rem;
+        }
+        .buttons {
+          gap: 10px;
+          margin-top: 26px;
+          flex-wrap: wrap;
+        }
+        .btn {
+          padding: 12px 16px;
+          font-size: 0.93rem;
+        }
+        section {
+          padding: 52px 0;
+        }
+        h2 {
+          margin-bottom: 26px;
+        }
+        .social {
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* Theme switch and light mode */
+      nav {
+        margin-left: auto;
+      }
+      #theme {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        margin-left: 22px;
+        border: 1px solid #465065;
+        color: #dbe7ff;
+      }
+      #theme:hover {
+        background: #1d2a40;
+      }
+      #theme .moon,
+      .light #theme .sun {
+        display: none;
+      }
+      .light #theme .moon {
+        display: block;
+      }
+      .light {
+        color-scheme: light;
+      }
+      .light body {
+        background: #fbfcff;
+        color: #0e1932;
+      }
+      .light header {
+        background: #fbfcfff2;
+        border-color: #d3dcea;
+      }
+      .light nav,
+      .light p,
+      .light footer {
+        color: #394965;
+      }
+      .light nav a:last-child,
+      .light #theme,
+      .light .btn:not(.primary) {
+        background: #fff;
+        border-color: #bac9de;
+        color: #172844;
+      }
+      .light nav a:last-child:hover,
+      .light #theme:hover,
+      .light .btn:not(.primary):hover {
+        background: #e4eeff;
+      }
+      .light .hero {
+        background: radial-gradient(ellipse at 89% 56%, #dceaff, transparent 55%);
+      }
+      .light .label,
+      .light a:hover,
+      .light nav a.active,
+      .light .date,
+      .light .company,
+      .light summary:after,
+      .light .email {
+        color: #174db4;
+      }
+      .light .primary {
+        color: white;
+      }
+      .light section,
+      .light .row,
+      .light details,
+      .light .grid div,
+      .light footer {
+        border-color: #ccd7e8;
+      }
+      .light #skills {
+        background: #eff5ff;
+      }
+      .light #contact {
+        background: linear-gradient(120deg, #fbfcff, #e2eeff);
+      }
+      @media (max-width: 700px) {
+        #menu {
+          order: 3;
+          margin-left: 10px;
+        }
+        .light nav {
+          background: #fbfcff;
+          border-color: #ccd7e8;
+        }
+        .light nav a:last-child {
+          background: none;
+        }
+        #theme {
+          margin-left: auto;
+        }
+      }
+
+      /* Theme transition */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      ::view-transition-new(root) {
+        animation: reveal 0.45s ease-out;
+      }
+      @keyframes reveal {
+        from {
+          clip-path: circle(0 at var(--x) var(--y));
+        }
+        to {
+          clip-path: circle(150vmax at var(--x) var(--y));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-new(root) {
+          animation: none;
+        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header>
+      <div class="wrap">
+        <a class="logo" aria-label="Danylo Skyba home" href="#about">DS<span>.</span></a>
+        <button
+          id="menu"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Navigation menu"
+        >
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+        <nav id="nav">
+          <a href="#about" class="active">About</a><a href="#experience">Experience</a
+          ><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </nav>
+        <button id="theme" aria-label="Switch to light mode">
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+            />
+          </svg>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
 
-    <!-- Nav -->
-    <nav class="fixed w-full z-50 glass py-4">
-        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
-            <div class="text-2xl font-black tracking-tighter">DS<span class="text-blue-500">.</span></div>
-            <div class="hidden md:flex gap-8 text-xs uppercase tracking-[0.2em] font-bold">
-                <a href="#about" class="hover:text-blue-400 transition">About</a>
-                <a href="#experience" class="hover:text-blue-400 transition">Experience</a>
-                <a href="#skills" class="hover:text-blue-400 transition">Arsenal</a>
-                <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
-            </div>
+    <!-- Portfolio -->
+    <main>
+      <div class="hero" id="about">
+        <canvas aria-hidden="true"></canvas>
+        <div class="wrap intro">
+          <div class="label">Domain Systems Specialist</div>
+          <h1>Danylo Skyba</h1>
+          <p>
+            I work on DNS, reverse proxies and the tools that monitor them. I study
+            computing at Griffith College Dublin.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="#experience">View experience</a
+            ><a class="btn" href="mailto:danil.skiba@gmail.com"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" /></svg
+              >Email me</a
+            >
+          </div>
         </div>
-    </nav>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="blob top-[-10%] left-[-10%] animate-pulse"></div>
-        <div class="blob bottom-[-10%] right-[-10%] animate-pulse" style="animation-delay: 2s"></div>
-        
-        <div class="max-w-4xl px-6 text-center z-10">
-            <h1 data-aos="zoom-out" class="text-6xl md:text-8xl font-black mb-6 tracking-tight">
-                DANYLO <span class="gradient-text">SKYBA</span>
-            </h1>
-            <div class="text-xl md:text-3xl text-slate-400 mb-10 font-light tracking-wide">
-                I am a <span id="typed" class="text-white font-mono border-b-2 border-blue-500"></span>
+      <!-- Work experience -->
+      <section id="experience">
+        <div class="wrap">
+          <h2>Experience<span>.</span></h2>
+          <article class="row">
+            <div class="date">Nov 2025 – Aug 2026</div>
+            <div>
+              <h3>Domain Systems Specialist</h3>
+              <strong class="company">JarvisHeart</strong>
+              <p>
+                I managed DNS and reverse proxies, worked on application monitoring and
+                built features for the team’s web tools.
+              </p>
+              <details>
+                <summary>DNS and traffic routing</summary>
+                <p>
+                  I configured DNS records in Cloudflare and reverse proxies in Nginx.
+                  When a redirect failed, I traced the request from the domain to the
+                  destination server.
+                </p>
+              </details>
+              <details>
+                <summary>Server and browser health checks</summary>
+                <p>
+                  A server might respond successfully while a visitor sees a blank page. I
+                  worked on checks for slow loads, incorrect redirects and missing page
+                  content, alongside server checks and Slack alerts.
+                </p>
+              </details>
+              <details>
+                <summary>Full-stack development</summary>
+                <p>
+                  I worked on Vue and TypeScript interfaces backed by NestJS and
+                  PostgreSQL. I used Docker for local services and worked with QA and
+                  developers to investigate issues.
+                </p>
+              </details>
             </div>
-            <div data-aos="fade-up" data-aos-delay="600" class="flex flex-wrap justify-center gap-5">
-                <a href="#experience" class="bg-blue-600 hover:bg-blue-700 px-10 py-4 rounded-full font-bold shadow-lg shadow-blue-500/20 transition-all transform hover:scale-110">Work History</a>
-                <a href="mailto:danil.skiba@gmail.com" class="glass hover:bg-white/10 px-10 py-4 rounded-full font-bold transition-all border border-white/20">Hire Me</a>
+          </article>
+          <article class="row">
+            <div class="date">2024 – 2025</div>
+            <div>
+              <h3>Customer service</h3>
+              <strong class="company">Pizza Prince &amp; Subway · Dublin</strong>
+              <p>
+                I took orders, handled customer questions and coordinated with teammates
+                during busy shifts.
+              </p>
             </div>
+          </article>
         </div>
-    </section>
+      </section>
 
-    <!-- Experience Timeline -->
-    <section id="experience" class="py-32 bg-black/20">
-        <div class="max-w-5xl mx-auto px-6">
-            <h2 class="text-5xl font-black mb-20 text-center uppercase tracking-widest" data-aos="fade-up">Professional <span class="text-blue-500">Log</span></h2>
-            
-            <div class="space-y-16">
-                <!-- JarvisHeart -->
-                <div class="relative pl-12 border-l-2 border-blue-500/30" data-aos="fade-left">
-                    <div class="absolute -left-[11px] top-0 w-5 h-5 bg-blue-500 rounded-full glow-blue"></div>
-                    <div class="flex flex-wrap justify-between items-center mb-6">
-                        <div>
-                            <h3 class="text-3xl font-bold">Domain Systems Specialist</h3>
-                            <p class="text-blue-400 font-bold text-xl uppercase tracking-tighter">JarvisHeart <span class="text-slate-600 ml-2">| Nov 2025 - Present</span></p>
-                        </div>
-                    </div>
-                    <div class="glass p-8 rounded-3xl space-y-4 shadow-2xl">
-                        <p class="text-slate-300 text-lg leading-relaxed italic">"Leading infrastructure monitoring and full-stack implementation."</p>
-                        <div class="grid md:grid-cols-2 gap-4 text-slate-400">
-                            <div class="flex items-start gap-2">
-                                <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                                <span>Configuring Reverse-Proxies & DNS via <strong>Nginx</strong> & <strong>Cloudflare</strong>.</span>
-                            </div>
-                            <div class="flex items-start gap-2">
-                                <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                                <span>Scaling web-apps using <strong>Docker</strong> and <strong>Kubernetes</strong>.</span>
-                            </div>
-                            <div class="flex items-start gap-2">
-                                <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                                <span>Backend architecture with <strong>Nest.js</strong> and <strong>PostgreSQL</strong>.</span>
-                            </div>
-                            <div class="flex items-start gap-2">
-                                <i class="fas fa-check-circle text-blue-500 mt-1"></i>
-                                <span>Frontend logic built with <strong>Vue.js</strong> and <strong>TypeScript</strong>.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Subway/Pizza -->
-                <div class="relative pl-8 border-l-2 border-slate-700" data-aos="fade-up">
-                    <div class="absolute -left-[9px] top-0 w-4 h-4 bg-slate-700 rounded-full"></div>
-                    <div class="mb-4">
-                        <span class="text-slate-500 text-sm font-bold uppercase tracking-widest">2024 - 2025</span>
-                        <h3 class="text-2xl font-bold text-slate-400">Service Industry (Dublin)</h3>
-                    </div>
-                    <p class="text-slate-500">Customer service excellence at Pizza Prince and Subway, honing communication and fast-paced problem solving.</p>
-                </div>
+      <!-- Technical skills -->
+      <section id="skills">
+        <div class="wrap">
+          <h2>Technical skills<span>.</span></h2>
+          <div class="grid">
+            <div>
+              <h3>Infrastructure</h3>
+              <p>DNS, Cloudflare, Nginx, Docker, Kubernetes</p>
             </div>
+            <div>
+              <h3>Web development</h3>
+              <p>TypeScript, JavaScript, Vue.js, NestJS, PostgreSQL</p>
+            </div>
+            <div>
+              <h3>Programming &amp; teamwork</h3>
+              <p>Python, Java, Git, Jira, Confluence, Slack</p>
+            </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Technical Arsenal (THE UPDATE) -->
-    <section id="skills" class="py-32 px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-5xl font-black mb-4 text-center uppercase tracking-widest">Technical <span class="gradient-text">Arsenal</span></h2>
-            <p class="text-center text-slate-500 mb-16 font-mono">Basic knowledge in modern full-stack engineering & DevOps</p>
-            
-                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <!-- Row 1 -->
-                <div data-aos="zoom-in" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-vuejs-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Vue.js</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="100" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-javascript-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">JavaScript</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="200" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-nestjs-original colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Nest.js</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="300" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-typescript-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">TypeScript</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="400" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-python-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Python</h4>
-                </div>
-                <!-- Row 2 -->
-                <div data-aos="zoom-in" data-aos-delay="500" class="skill-card glass p-8 rounded-3xl text-center border-blue-500/20">
-                    <i class="devicon-java-plain-wordmark colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Java</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="600" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-docker-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Docker</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="700" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-kubernetes-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Kubernetes</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="800" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-postgresql-plain colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">PostgreSQL</h4>
-                </div>
-                <div data-aos="zoom-in" data-aos-delay="900" class="skill-card glass p-8 rounded-3xl text-center">
-                    <i class="devicon-nginx-original colored text-5xl mb-4"></i>
-                    <h4 class="font-bold tracking-widest text-sm uppercase">Nginx</h4>
-                </div>
-            </div>
+      <!-- Contact links -->
+      <section id="contact">
+        <div class="wrap">
+          <h2>Get in touch<span>.</span></h2>
+          <a class="email" href="mailto:danil.skiba@gmail.com">danil.skiba@gmail.com</a>
+          <div class="social">
+            <a href="https://www.linkedin.com/in/danylo-skyba/">LinkedIn</a
+            ><a href="https://t.me/nightw4lks">Telegram</a>
+          </div>
         </div>
-    </section>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer id="contact" class="py-24 glass border-t border-white/10 mt-20">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-5xl font-black mb-8 uppercase italic">Get in Touch</h2>
-            <div class="flex justify-center gap-10 mb-12">
-                <a href="mailto:danil.skiba@gmail.com" class="text-4xl hover:text-blue-500 transition-all hover:scale-125"><i class="fas fa-envelope"></i></a>
-                <a href="https://t.me/nightw4lks" class="text-4xl hover:text-blue-500 transition-all hover:scale-125"><i class="fab fa-telegram"></i></a>
-                <a href="https://www.linkedin.com/in/danylo-skyba/" class="text-4xl hover:text-blue-500 transition-all hover:scale-125"><i class="fab fa-linkedin"></i></a>
-            </div>
-            <p class="font-mono text-slate-500 uppercase tracking-widest">Dublin, IE • Computer Science @ Griffith College</p>
-        </div>
+    <footer>
+      <div class="wrap">© Danylo Skyba<a href="#about">Back to top</a></div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ duration: 1000, once: true });
+      // Mobile navigation
+      const menu = document.querySelector("#menu"),
+        nav = document.querySelector("nav");
+      function toggle(open) {
+        nav.classList.toggle("open", open);
+        menu.setAttribute("aria-expanded", open);
+      }
+      menu.onclick = () => toggle(!nav.classList.contains("open"));
+      document.addEventListener("click", (e) => {
+        if (!menu.contains(e.target)) toggle(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("open")) {
+          toggle(false);
+          menu.focus();
+        }
+      });
 
-        new Typed('#typed', {
-            strings: ['Computer Science Student', 'Domain Systems Specialist', 'DevOps Enthusiast', 'Problem Solver'],
-            typeSpeed: 50,
-            backSpeed: 30,
-            loop: true
-        });
+      // Highlight the section currently in view
+      const links = [...nav.children];
+      function active() {
+        let id = "about";
+        for (const a of links)
+          if (document.querySelector(a.hash).getBoundingClientRect().top <= 115)
+            id = a.hash.slice(1);
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+          id = "contact";
+        links.forEach((a) => a.classList.toggle("active", a.hash === "#" + id));
+      }
+      addEventListener("scroll", active, { passive: true });
+      active();
+
+      // Draw the particle wave at the current screen resolution
+      const canvas = document.querySelector("canvas"),
+        ctx = canvas.getContext("2d");
+      function draw() {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          d = Math.min(devicePixelRatio, 2),
+          small = w <= 700;
+        canvas.width = w * d;
+        canvas.height = h * d;
+        ctx.scale(d, d);
+        ctx.globalCompositeOperation = root.classList.contains("light")
+          ? "source-over"
+          : "lighter";
+        const start = small ? -0.12 : 0.28,
+          step = small ? 4 : 5;
+        for (let j = 0; j < 148; j++) {
+          const t = j / 147;
+          for (let i = 0; i < ((1 - start) * w) / step + 1; i++) {
+            const x = start * w + i * step + t * step * 0.65,
+              u = small ? 0.44 + (x / w) * 0.63 : x / w;
+            const y =
+              h *
+              (0.61 +
+                0.32 * t -
+                (0.41 + 0.1 * Math.cos(5 * t)) *
+                  Math.exp(-(((u - 0.82 - 0.21 * t) / (0.12 + 0.09 * t)) ** 2)) +
+                0.068 * Math.sin(15 * u + 8 * t) +
+                0.05 * Math.sin(9 * u - 6 * t));
+            const a =
+              Math.min(1, Math.max(0, (u - 0.36) * 3)) * (0.22 + 0.78 * (1 - t) ** 1.4);
+            ctx.fillStyle =
+              "rgba(" +
+              Math.round(34 + 60 * t) +
+              "," +
+              Math.round(89 + 59 * (1 - t)) +
+              ",255," +
+              a +
+              ")";
+            ctx.beginPath();
+            ctx.arc(
+              x,
+              y,
+              (small ? 0.77 : 1.03) * (0.85 + 0.22 * Math.sin(9 * u + 3 * t)),
+              0,
+              Math.PI * 2,
+            );
+            ctx.fill();
+          }
+        }
+      }
+
+      // Theme preference and circular reveal
+      const root = document.documentElement,
+        theme = document.querySelector("#theme");
+      function labelTheme() {
+        theme.title = root.classList.contains("light")
+          ? "Switch to dark mode"
+          : "Switch to light mode";
+        theme.setAttribute("aria-label", theme.title);
+      }
+      labelTheme();
+      theme.onclick = () => {
+        const change = () => {
+          const light = root.classList.toggle("light");
+          try {
+            localStorage.setItem("ds-theme", light ? "light" : "dark");
+          } catch {}
+          labelTheme();
+          draw();
+        };
+        if (
+          !document.startViewTransition ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return change();
+        const box = theme.getBoundingClientRect();
+        root.style.setProperty("--x", box.left + box.width / 2 + "px");
+        root.style.setProperty("--y", box.top + box.height / 2 + "px");
+        document.startViewTransition(change);
+      };
+      new ResizeObserver(draw).observe(canvas);
     </script>
-</body>
+  </body>
 </html>
